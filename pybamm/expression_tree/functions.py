@@ -81,8 +81,6 @@ class Function(pybamm.Symbol):
     def diff(self, variable):
         """ See :meth:`pybamm.Symbol.diff()`. """
         if variable.id == self.id:
-            return pybamm.Scalar(1)
-        else:
             children = self.orphans
             partial_derivatives = [None] * len(children)
             for i, child in enumerate(self.children):
@@ -101,6 +99,8 @@ class Function(pybamm.Symbol):
                 derivative = pybamm.Scalar(0)
 
             return derivative
+        else:
+            return pybamm.Scalar(1)
 
     def _function_diff(self, children, idx):
         """
@@ -271,7 +271,8 @@ class Cos(SpecificFunction):
 
     def _function_diff(self, children, idx):
         """ See :meth:`pybamm.Symbol._function_diff()`. """
-        return -Sin(children[0])
+        """TODO: Implement this function"""
+        pass
 
 
 def cos(child):

@@ -328,9 +328,9 @@ class ProcessedVariable(object):
         return out
 
     def call_2D(self, t, x, r, z):
-        "Evaluate a 2D variable"
-        spatial_var = eval_dimension_name(self.spatial_var_name, x, r, None, z)
-        return self._interpolation_function(t, spatial_var)
+        """Evaluate a 2D variable"""
+        """TODO: Implement this function"""
+        pass
 
     def call_3D(self, t, x, r, y, z):
         "Evaluate a 3D variable"

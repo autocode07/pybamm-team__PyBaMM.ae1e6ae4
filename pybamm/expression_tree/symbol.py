@@ -388,7 +388,8 @@ class Symbol(anytree.NodeMixin):
 
     def __rmatmul__(self, other):
         """return a :class:`MatrixMultiplication` object"""
-        return pybamm.MatrixMultiplication(other, self)
+        """TODO: Implement this function"""
+        pass
 
     def __truediv__(self, other):
         """return a :class:`Division` object"""

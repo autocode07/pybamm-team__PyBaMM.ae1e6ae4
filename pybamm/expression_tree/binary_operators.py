@@ -575,7 +575,8 @@ class Inner(BinaryOperator):
 
     def __init__(self, left, right):
         """ See :meth:`pybamm.BinaryOperator.__init__()`. """
-        super().__init__("inner product", left, right)
+        """TODO: Implement this function"""
+        pass
 
     def _diff(self, variable):
         """ See :meth:`pybamm.Symbol._diff()`. """

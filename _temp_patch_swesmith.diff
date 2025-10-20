@@ -1,0 +1,146 @@
+diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+new file mode 100644
+index 0000000..419026f
+--- /dev/null
++++ b/_temp_patch_swesmith.diff
+@@ -0,0 +1,110 @@
++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++new file mode 100644
++index 0000000..1f05a4a
++--- /dev/null
+++++ b/_temp_patch_swesmith.diff
++@@ -0,0 +1,87 @@
+++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++new file mode 100644
+++index 0000000..40bc159
+++--- /dev/null
++++++ b/_temp_patch_swesmith.diff
+++@@ -0,0 +1,49 @@
++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++new file mode 100644
++++index 0000000..3bc6dc3
++++--- /dev/null
+++++++ b/_temp_patch_swesmith.diff
++++@@ -0,0 +1,30 @@
+++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++++new file mode 100644
+++++index 0000000..5ffe7e8
+++++--- /dev/null
++++++++ b/_temp_patch_swesmith.diff
+++++@@ -0,0 +1,12 @@
++++++diff --git a/pybamm/models/submodels/external_circuit/function_control_external_circuit.py b/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
++++++index fb1dd39..5d2a9c0 100644
++++++--- a/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
+++++++++ b/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
++++++@@ -9,6 +9,7 @@ class FunctionControl(BaseModel):
++++++     """External circuit with an arbitrary function. """
++++++ 
++++++     def __init__(self, param, external_circuit_class):
+++++++        """TODO: Implement this function"""
++++++         super().__init__(param)
++++++         self.external_circuit_class = external_circuit_class
++++++ 
+++++diff --git a/pybamm/models/submodels/external_circuit/function_control_external_circuit.py b/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
+++++index fb1dd39..5d2a9c0 100644
+++++--- a/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
++++++++ b/pybamm/models/submodels/external_circuit/function_control_external_circuit.py
+++++@@ -9,6 +9,7 @@ class FunctionControl(BaseModel):
+++++     """External circuit with an arbitrary function. """
+++++ 
+++++     def __init__(self, param, external_circuit_class):
++++++        """TODO: Implement this function"""
+++++         super().__init__(param)
+++++         self.external_circuit_class = external_circuit_class
+++++ 
++++diff --git a/pybamm/expression_tree/binary_operators.py b/pybamm/expression_tree/binary_operators.py
++++index 6ac3cbc..6ac938c 100644
++++--- a/pybamm/expression_tree/binary_operators.py
+++++++ b/pybamm/expression_tree/binary_operators.py
++++@@ -575,7 +575,7 @@ class Inner(BinaryOperator):
++++ 
++++     def __init__(self, left, right):
++++         """ See :meth:`pybamm.BinaryOperator.__init__()`. """
++++-        super().__init__("inner product", left, right)
+++++        super().__init__("·", left, right)
++++ 
++++     def _diff(self, variable):
++++         """ See :meth:`pybamm.Symbol._diff()`. """
+++diff --git a/pybamm/models/submodels/particle/fickian/fickian_single_particle.py b/pybamm/models/submodels/particle/fickian/fickian_single_particle.py
+++index 9715e2e..4b47042 100644
+++--- a/pybamm/models/submodels/particle/fickian/fickian_single_particle.py
++++++ b/pybamm/models/submodels/particle/fickian/fickian_single_particle.py
+++@@ -25,16 +25,17 @@ class SingleParticle(BaseModel):
+++         super().__init__(param, domain)
+++ 
+++     def get_fundamental_variables(self):
+++-        if self.domain == "Negative":
+++-            c_s_xav = pybamm.standard_variables.c_s_n_xav
+++-            c_s = pybamm.SecondaryBroadcast(c_s_xav, ["negative electrode"])
+++-
+++-        elif self.domain == "Positive":
+++-            c_s_xav = pybamm.standard_variables.c_s_p_xav
+++-            c_s = pybamm.SecondaryBroadcast(c_s_xav, ["positive electrode"])
+++-
+++-        variables = self._get_standard_concentration_variables(c_s, c_s_xav)
+++-
++++        """TODO: Implement this function"""
++++        c_s_xav = pybamm.Variable(
++++            "X-averaged " + self.domain.lower() + " particle concentration",
++++            domain=self.domain.lower() + " particle",
++++            auxiliary_domains={"secondary": self.domain.lower() + " electrode"},
++++        )
++++    
++++        variables = {
++++            "X-averaged " + self.domain.lower() + " particle concentration": c_s_xav
++++        }
++++    
+++         return variables
+++ 
+++     def get_coupled_variables(self, variables):
++diff --git a/pybamm/processed_variable.py b/pybamm/processed_variable.py
++index 847fdef..560aee8 100644
++--- a/pybamm/processed_variable.py
+++++ b/pybamm/processed_variable.py
++@@ -328,9 +328,9 @@ class ProcessedVariable(object):
++         return out
++ 
++     def call_2D(self, t, x, r, z):
++-        "Evaluate a 2D variable"
++-        spatial_var = eval_dimension_name(self.spatial_var_name, x, r, None, z)
++-        return self._interpolation_function(t, spatial_var)
+++        """Evaluate a 2D variable"""
+++        spatial_coord = eval_dimension_name(self.spatial_var_name, x, r, y=None, z=z)
+++        return self._interpolation_function(t, spatial_coord)
++ 
++     def call_3D(self, t, x, r, y, z):
++         "Evaluate a 3D variable"
+diff --git a/pybamm/models/submodels/oxygen_diffusion/base_oxygen_diffusion.py b/pybamm/models/submodels/oxygen_diffusion/base_oxygen_diffusion.py
+index d11810d..b4dcfed 100644
+--- a/pybamm/models/submodels/oxygen_diffusion/base_oxygen_diffusion.py
++++ b/pybamm/models/submodels/oxygen_diffusion/base_oxygen_diffusion.py
+@@ -78,13 +78,21 @@ class BaseModel(pybamm.BaseSubModel):
+         variables : dict
+             The variables which can be derived from the flux of oxygen.
+         """
+-
+-        param = self.param
+-        flux_scale = param.curlyD_ox * param.c_ox_typ / param.L_x
++        N_ox_av = pybamm.x_average(N_ox)
++        N_ox_typ = self.param.N_ox_typ
++        N_ox_n, N_ox_s, N_ox_p = N_ox.orphans
+ 
+         variables = {
+             "Oxygen flux": N_ox,
+-            "Oxygen flux [mol.m-2.s-1]": N_ox * flux_scale,
++            "Oxygen flux [mol.m-2.s-1]": N_ox_typ * N_ox,
++            "X-averaged oxygen flux": N_ox_av,
++            "X-averaged oxygen flux [mol.m-2.s-1]": N_ox_typ * N_ox_av,
++            "Negative oxygen flux": N_ox_n,
++            "Negative oxygen flux [mol.m-2.s-1]": N_ox_typ * N_ox_n,
++            "Separator oxygen flux": N_ox_s,
++            "Separator oxygen flux [mol.m-2.s-1]": N_ox_typ * N_ox_s,
++            "Positive oxygen flux": N_ox_p,
++            "Positive oxygen flux [mol.m-2.s-1]": N_ox_typ * N_ox_p,
+         }
+ 
+         return variables

@@ -78,13 +78,5 @@ class BaseModel(pybamm.BaseSubModel):
         variables : dict
             The variables which can be derived from the flux of oxygen.
         """
-
-        param = self.param
-        flux_scale = param.curlyD_ox * param.c_ox_typ / param.L_x
-
-        variables = {
-            "Oxygen flux": N_ox,
-            "Oxygen flux [mol.m-2.s-1]": N_ox * flux_scale,
-        }
-
-        return variables
+        """TODO: Implement this function"""
+        pass

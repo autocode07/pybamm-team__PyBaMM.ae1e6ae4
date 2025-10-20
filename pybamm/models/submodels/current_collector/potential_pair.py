@@ -75,7 +75,8 @@ class PotentialPair1plus1D(BasePotentialPair):
     "Base class for a 1+1D potential pair model."
 
     def __init__(self, param):
-        super().__init__(param)
+        """TODO: Implement this function"""
+        pass
 
     def set_boundary_conditions(self, variables):
 

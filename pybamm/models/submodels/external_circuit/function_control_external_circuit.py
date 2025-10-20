@@ -9,8 +9,8 @@ class FunctionControl(BaseModel):
     """External circuit with an arbitrary function. """
 
     def __init__(self, param, external_circuit_class):
-        super().__init__(param)
-        self.external_circuit_class = external_circuit_class
+        """TODO: Implement this function"""
+        pass
 
     def _get_current_variable(self):
         return pybamm.Variable("Total current density")

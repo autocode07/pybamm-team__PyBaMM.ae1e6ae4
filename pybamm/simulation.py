@@ -281,26 +281,8 @@ class Simulation:
         testing, bool, optional
             If False the plot will not be displayed
         """
-
-        if self._solution is None:
-            raise ValueError(
-                "Model has not been solved, please solve the model before plotting."
-            )
-
-        if quick_plot_vars is None:
-            quick_plot_vars = self.quick_plot_vars
-
-        plot = pybamm.QuickPlot(self._solution, output_variables=quick_plot_vars,)
-
-        if isnotebook():
-            import ipywidgets as widgets
-
-            widgets.interact(
-                plot.plot,
-                t=widgets.FloatSlider(min=0, max=plot.max_t, step=0.05, value=0),
-            )
-        else:
-            plot.dynamic_plot(testing=testing)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def model(self):
