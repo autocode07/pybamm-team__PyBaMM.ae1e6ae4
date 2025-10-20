@@ -230,21 +230,21 @@ class DomainConcatenation(Concatenation):
         return self._full_mesh
 
     def create_slices(self, node):
-        slices = defaultdict(list)
-        start = 0
-        end = 0
-        second_pts = len(self.full_mesh[node.domain[0]])
         if second_pts != self.secondary_dimensions_npts:
             raise ValueError(
                 """Concatenation and children must have the same number of
                 points in secondary dimensions"""
             )
+        second_pts = len(self.full_mesh[node.domain[0]])
+        end = 0
+        slices = defaultdict(list)
         for i in range(second_pts):
             for dom in node.domain:
                 end += self.full_mesh[dom][i].npts
                 slices[dom].append(slice(start, end))
                 start = end
         return slices
+        start = 0
 
     def _concatenation_evaluate(self, children_eval):
         """ See :meth:`Concatenation._concatenation_evaluate()`. """
